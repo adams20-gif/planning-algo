@@ -43,7 +43,7 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
 .help code{background:var(--card);padding:1px 5px;border-radius:5px;color:var(--ink)}
 </style></head><body>
 <div class="wrap">
-<header><h1 class="brand">么『𝖆𝖉𝖆𝖒𝖘_𝟬_𝟱』么 · Algo</h1><a class="btn alt" href="index.html" style="text-decoration:none">📅 Planning</a></header>
+<header><h1 class="brand"><a href="index.html" style="color:inherit;text-decoration:none">么『𝖆𝖉𝖆𝖒𝖘_𝟬_𝟱』么</a> · Algo</h1><a class="btn alt" href="planning.html" style="text-decoration:none">📅 Planning</a></header>
 <div class="bar">
   <button class="btn" id="run" type="button">▶ Exécuter</button>
   <button class="btn stop" id="stop" type="button" hidden>■ Arrêter</button>
@@ -58,8 +58,8 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
       <div class="code"><pre id="hl" aria-hidden="true"></pre><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Code de l'algorithme"></textarea></div></div></section>
   <section class="panel"><h2>Résultat</h2><div id="out" aria-live="polite"></div></section>
 </div>
-<p class="help">Mots-clés (tu peux les écrire en minuscules, l'éditeur les affiche en MAJUSCULES) : <code>ALGORITHME</code>, <code>VARIABLES</code>, <code>DEBUT</code>, <code>FIN</code>, <code>ECRIRE("texte")</code>, <code>LIRE(x)</code>, <code>SI … ALORS … SINON SI … SINON … FIN SI</code>, <code>TANT QUE … FAIRE … FIN TANT QUE</code>, <code>POUR i DE 1 A 10 FAIRE … FIN POUR</code>, <code>REPETER … JUSQU'A</code>, <code>SELON n FAIRE  1 : … 2 : … SINON : … FINSELON</code> (ou avec intervalles : <code>&gt;= 10 ET &lt; 12 : …</code>). Commentaire : <code>▶ texte</code> ou <code>// texte</code>. Affectation : <code>x ← 5</code> (ou <code>x &lt;- 5</code>, <code>x := 5</code>). Opérateurs : <code>+ - * / ^ div mod ET OU NON</code>. Tableaux : <code>t : tableau[5] de entier</code> (indices de 1 à 5). Ton code est enregistré tout seul sur cet appareil.</p>
-<p class="help" style="text-align:center">Version du 5 décembre 2026 · v3</p>
+<p class="help">Mots-clés (tu peux les écrire en minuscules, l'éditeur les affiche en MAJUSCULES) : <code>ALGORITHME</code>, <code>VARIABLES</code>, <code>DEBUT</code>, <code>FIN</code>, <code>ECRIRE("texte")</code>, <code>LIRE(x)</code>, <code>SI … ALORS … SINON SI … SINON … FIN SI</code>, <code>TANT QUE … FAIRE … FIN TANT QUE</code>, <code>POUR i DE 1 A 10 FAIRE … FIN POUR</code>, <code>REPETER … JUSQU'A</code>, <code>FAIRE … TANT QUE condition</code>, <code>SELON n FAIRE  1 : … 2 : … SINON : … FINSELON</code> (ou avec intervalles : <code>&gt;= 10 ET &lt; 12 : …</code>). Commentaire : <code>▶ texte</code> ou <code>// texte</code>. Affectation : <code>x ← 5</code> (ou <code>x &lt;- 5</code>, <code>x := 5</code>). Opérateurs : <code>+ - * / ^ div mod ET OU NON</code>. Tableaux : <code>t : tableau[5] de entier</code> (indices de 1 à 5). Ton code est enregistré tout seul sur cet appareil.</p>
+<p class="help" style="text-align:center">Version du 5 décembre 2026 · v5</p>
 </div>
 
 <script>
@@ -181,6 +181,16 @@ DEBUT
         SINON : ECRIRE("Très bien")
     FINSELON
 FIN`,
+'FAIRE … TANT QUE (saisie contrôlée)':`ALGORITHME Saisie
+VARIABLES
+    n : ENTIER
+DEBUT
+    FAIRE
+        ECRIRE("Donne un nombre positif : ")
+        LIRE(n)
+    TANT QUE n < 0
+    ECRIRE("Merci, tu as donné ", n)
+FIN`,
 'Jour de la semaine (SELON)':`ALGORITHME Jour
 VARIABLES
     n : ENTIER
@@ -239,6 +249,7 @@ function hlLine(line){
   if(first==='pour'){['pour','de','a','pas','faire'].forEach(x=>allow.add(x))}
   if(first==='fin'){['si','tant','que','pour','selon'].forEach(x=>allow.add(x))}
   if(first==='selon'){['selon','faire'].forEach(x=>allow.add(x))}
+  if(first==='faire'){allow.add('faire')}
   if(first==='tant'){['tant','que','faire'].forEach(x=>allow.add(x))}
   if(first==='si'||first==='sinon'){['si','alors'].forEach(x=>allow.add(x))}
   if(n0.includes('tableau'))allow.add('de');
@@ -388,7 +399,7 @@ function parse(src){
     si:/^si\s+(.+?)\s+alors$/iu,sinonsi:/^sinon\s+si\s+(.+?)\s+alors$/iu,sinon:/^sinon$/iu,finsi:/^fin\s*si$/iu,
     tq:/^tant\s+que\s+(.+?)\s+faire$/iu,fintq:/^fin\s*tant\s*que$/iu,
     pour:/^pour\s+([\p{L}_][\p{L}\d_]*)\s*(?:de|←|<-|:=|=)\s*(.+?)\s+(?:à|a|jusqu['’]?à)\s+(.+?)(?:\s+pas\s+(?:de\s+)?(.+?))?\s+faire$/iu,finpour:/^fin\s*pour$/iu,
-    rep:/^r[ée]p[ée]ter$/iu,jusqua:/^jusqu['’]?\s*[àa]\s+(.+)$/iu,
+    rep:/^r[ée]p[ée]ter$/iu,faire:/^faire$/iu,tqend:/^tant\s+que\s+(?!.*\sfaire$)(.+)$/iu,jusqua:/^jusqu['’]?\s*[àa]\s+(.+)$/iu,
     selon:/^selon\s+(.+?)\s+faire$/iu,fselon:/^fin\s*selon$/iu,sinonc:/^sinon\s*:?\s*(.*)$/iu,caseh:{test:t=>!!caseHeader(t)},
     aff:/^(?:afficher|[ée]crire)\b\s*(.*)$/iu,lire:/^lire\b\s*(.*)$/iu,
     set:/^(.+?)\s*(?:←|<-|:=)\s*(.+)$/u};
@@ -425,6 +436,7 @@ function parse(src){
       if((m=t.match(RE.selon))){out.push(selonStmt(n,m[1]));continue}
       if((m=t.match(RE.pour))){const b=block(['finpour']);if(!b.end)throw new AlgoError(n,'Il manque « FIN POUR ».');p++;
         out.push({k:'pour',n,v:m[1],a:parseExpr(m[2],n),z:parseExpr(m[3],n),s:m[4]?parseExpr(m[4],n):null,b:b.stmts});continue}
+      if(RE.faire.test(t)){const b=block(['tqend']);if(!b.end)throw new AlgoError(n,'Il manque « TANT QUE condition » pour fermer ce « FAIRE ».');p++;out.push({k:'dow',n,c:parseExpr(b.m[1],b.n),b:b.stmts});continue}
       if(RE.rep.test(t)){const b=block(['jusqua']);if(!b.end)throw new AlgoError(n,'Il manque « JUSQU\'À condition ».');p++;out.push({k:'rep',n,c:parseExpr(b.m[1],b.n),b:b.stmts});continue}
       if((m=t.match(RE.aff))){let r=m[1];r=unwrap(r);out.push({k:'aff',n,a:splitTop(r).map(x=>parseExpr(x,n))});continue}
       if((m=t.match(RE.lire))){const r=unwrap(m[1]);const tg=splitTop(r);if(!tg.length)throw new AlgoError(n,'Lire quoi ? Écris Lire(nom_de_variable).');out.push({k:'lire',n,t:tg.map(x=>target(x,n))});continue}
@@ -515,6 +527,7 @@ async function execute(src,io){
         case 'si':{let done=false;for(const b of s.br){if(b.c(env)){await run(b.b);done=true;break}}if(!done&&s.els)await run(s.els);break}
         case 'selon':{const v=s.e(env);let hit=false;for(const c of s.cases){if(c.cond?c.v.some(f=>f(env)===true):c.v.some(f=>f(env)===v)){await run(c.b);hit=true;break}}if(!hit&&s.def)await run(s.def);break}
         case 'tq':while(s.c(env)){await run(s.b);await tick()}break;
+        case 'dow':do{await run(s.b);await tick()}while(s.c(env));break;
         case 'rep':do{await run(s.b);await tick()}while(!s.c(env));break;
         case 'pour':{const v=lookup(env,s.v,s.n);if(v.arr)throw new AlgoError(s.n,`« ${s.v} » est un tableau.`);
           const a=s.a(env),z=s.z(env),st=s.s?s.s(env):1;
