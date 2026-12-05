@@ -12,8 +12,14 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",sans-serif;font-size:15px;line-height:1.45;padding:16px}
 .wrap{max-width:1200px;margin:0 auto}
-header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
-.brand{margin:0;font-size:22px;font-family:"Segoe UI Symbol","Noto Sans Math","Cambria Math",system-ui,sans-serif;overflow-wrap:anywhere}
+header{display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+.navrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.navrow .btn{white-space:nowrap}
+#setp{margin-bottom:12px;padding:12px;display:grid;gap:12px}
+#setp[hidden]{display:none}
+#setp .r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#setp .r b{min-width:3ch;text-align:center}
+.brand{margin:0;white-space:nowrap;font-size:22px;font-family:"Segoe UI Symbol","Noto Sans Math","Cambria Math",system-ui,sans-serif;overflow-wrap:anywhere}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 button,select{font:inherit}
 .btn{font-weight:600;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:9px 14px;border-radius:10px;cursor:pointer}
@@ -26,9 +32,9 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
 .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .panel h2{margin:0;padding:8px 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line)}
 .ed{position:relative;display:flex;height:520px;background:var(--edit)}
-.gut{width:44px;flex:none;background:#0b1217;color:#5d7680;font:14px/22px var(--mono);text-align:right;padding:10px 8px 10px 0;overflow:hidden;white-space:pre;user-select:none;border-right:1px solid var(--line)}
+.gut{width:44px;flex:none;background:#0b1217;color:#5d7680;font:var(--fs,14px)/22px var(--mono);text-align:right;padding:10px 8px 10px 0;overflow:hidden;white-space:pre;user-select:none;border-right:1px solid var(--line)}
 .code{position:relative;flex:1;min-width:0}
-.code pre,.code textarea{position:absolute;inset:0;margin:0;padding:10px 12px;font:14px/22px var(--mono);tab-size:4;white-space:pre;overflow:auto;border:0;letter-spacing:0}
+.code pre,.code textarea{position:absolute;inset:0;margin:0;padding:10px 12px;font:var(--fs,14px)/22px var(--mono);tab-size:4;white-space:pre;overflow:auto;border:0;letter-spacing:0}
 .code pre{pointer-events:none;overflow:hidden;color:var(--ink)}
 .code textarea{background:transparent;color:transparent;caret-color:var(--accent);resize:none;outline:none}
 .code textarea::selection{background:rgba(25,227,177,.3);color:transparent}
@@ -43,7 +49,12 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
 .help code{background:var(--card);padding:1px 5px;border-radius:5px;color:var(--ink)}
 </style></head><body>
 <div class="wrap">
-<header><h1 class="brand"><a href="index.html" style="color:inherit;text-decoration:none">么『𝖆𝖉𝖆𝖒𝖘_𝟬_𝟱』么</a> · Algo</h1><a class="btn alt" href="planning.html" style="text-decoration:none">📅 Planning</a></header>
+<header><h1 class="brand"><a href="index.html" style="color:inherit;text-decoration:none">么『𝖆𝖉𝖆𝖒𝖘_𝟬_𝟱』么</a> · Algo</h1>
+<div class="navrow"><a class="btn alt" href="planning.html" style="text-decoration:none">📅 Planning</a><button class="btn alt" id="btnSet" type="button">🛠️ Settings</button></div></header>
+<section class="panel" id="setp" hidden>
+  <div class="r"><span>Taille du texte de l'éditeur</span><button class="btn alt" id="fsm" type="button" aria-label="Plus petit">A−</button><b id="fsv">14</b><button class="btn alt" id="fsp" type="button" aria-label="Plus grand">A+</button></div>
+  <div class="r"><button class="btn alt" id="wipe" type="button">🗑️ Effacer mon code enregistré</button></div>
+</section>
 <div class="bar">
   <button class="btn" id="run" type="button">▶ Exécuter</button>
   <button class="btn stop" id="stop" type="button" hidden>■ Arrêter</button>
@@ -59,7 +70,7 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
   <section class="panel"><h2>Résultat</h2><div id="out" aria-live="polite"></div></section>
 </div>
 <p class="help">Mots-clés (tu peux les écrire en minuscules, l'éditeur les affiche en MAJUSCULES) : <code>ALGORITHME</code>, <code>VARIABLES</code>, <code>DEBUT</code>, <code>FIN</code>, <code>ECRIRE("texte")</code>, <code>LIRE(x)</code>, <code>SI … ALORS … SINON SI … SINON … FIN SI</code>, <code>TANT QUE … FAIRE … FIN TANT QUE</code>, <code>POUR i DE 1 A 10 FAIRE … FIN POUR</code>, <code>REPETER … JUSQU'A</code>, <code>FAIRE … TANT QUE condition</code>, <code>SELON n FAIRE  1 : … 2 : … SINON : … FINSELON</code> (ou avec intervalles : <code>&gt;= 10 ET &lt; 12 : …</code>). Commentaire : <code>▶ texte</code> ou <code>// texte</code>. Affectation : <code>x ← 5</code> (ou <code>x &lt;- 5</code>, <code>x := 5</code>). Opérateurs : <code>+ - * / ^ div mod ET OU NON</code>. Tableaux : <code>t : tableau[5] de entier</code> (indices de 1 à 5). Ton code est enregistré tout seul sur cet appareil.</p>
-<p class="help" style="text-align:center">Version du 5 décembre 2026 · v5</p>
+<p class="help" style="text-align:center">Version du 5 décembre 2026 · v6</p>
 </div>
 
 <script>
@@ -570,4 +581,12 @@ $('save').addEventListener('click',()=>{const b=new Blob([$('src').value],{type:
 $('open').addEventListener('change',async()=>{const f=$('open').files[0];if(!f)return;$('src').value=await f.text();$('src').dispatchEvent(new Event('input'));$('open').value=''});
 let first='';try{first=localStorage.getItem('algo.src')||''}catch(e){}
 $('src').value=first||EXEMPLES['Bienvenue (nom et âge)'];refresh();
+
+/* ===== Settings ===== */
+let FS=14;try{FS=+localStorage.getItem('algo.fs')||14}catch(e){}
+function setFS(n){FS=Math.max(11,Math.min(20,n));document.documentElement.style.setProperty('--fs',FS+'px');$('fsv').textContent=FS;try{localStorage.setItem('algo.fs',FS)}catch(e){}}
+setFS(FS);
+$('btnSet').addEventListener('click',()=>{$('setp').hidden=!$('setp').hidden});
+$('fsm').addEventListener('click',()=>setFS(FS-1));$('fsp').addEventListener('click',()=>setFS(FS+1));
+$('wipe').addEventListener('click',()=>{if(confirm('Effacer le code enregistré sur cet appareil ?')){$('new').click()}});
 </script></body></html>
