@@ -47,6 +47,31 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
 #out .ask input{flex:1;min-width:0;background:var(--edit);color:var(--ink);border:1px solid var(--accent);border-radius:8px;padding:6px 8px;font:inherit}
 .help{margin-top:12px;color:var(--mute);font-size:13px}
 .help code{background:var(--card);padding:1px 5px;border-radius:5px;color:var(--ink)}
+
+.cours{margin-top:22px}
+.ctitle{margin:0 0 6px;font-size:20px}
+.cnote{color:var(--mute);font-size:13px;margin:6px 0 10px}
+.cours details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+.cours details details{background:var(--edit);margin:10px 0}
+.cours summary{padding:13px 14px;font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.cours summary::-webkit-details-marker{display:none}
+.cours summary::before{content:"▸";color:var(--accent);transition:transform .15s;display:inline-block}
+.cours details[open]>summary::before{transform:rotate(90deg)}
+.cours .chap>summary{font-size:16px}
+.cours .cbody{padding:0 14px 14px}
+.cours h4{margin:16px 0 6px;color:var(--accent);font-size:14px}
+.cours p,.cours li{font-size:14px;line-height:1.55}
+.cours ul,.cours ol{padding-left:20px;margin:6px 0}
+.cours code{background:var(--card);padding:1px 5px;border-radius:5px;font-family:var(--mono);font-size:13px}
+.cours .def{border-left:3px solid var(--accent);background:rgba(25,227,177,.08);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0;font-size:14px}
+.cours .eq{text-align:center;font-weight:700;color:var(--accent)}
+.cours table.ct{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.5px}
+.cours table.ct th,.cours table.ct td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.cours table.ct th{background:var(--card);color:var(--mute)}
+.cours table.tv td,.cours table.tv th{text-align:center}
+.cx{margin:8px 0}
+.cx pre{margin:0;background:#0b1217;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:13px/1.6 var(--mono);overflow:auto;white-space:pre;color:var(--ink)}
+.cx .btn{margin-top:6px;padding:6px 12px;font-size:13px}
 </style></head><body>
 <div class="wrap">
 <header><h1 class="brand"><a href="index.html" style="color:inherit;text-decoration:none">么『𝖆𝖉𝖆𝖒𝖘_𝟬_𝟱』么</a> · Algo</h1>
@@ -69,8 +94,201 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
       <div class="code"><pre id="hl" aria-hidden="true"></pre><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Code de l'algorithme"></textarea></div></div></section>
   <section class="panel"><h2>Résultat</h2><div id="out" aria-live="polite"></div></section>
 </div>
-<p class="help">Mots-clés (tu peux les écrire en minuscules, l'éditeur les affiche en MAJUSCULES) : <code>ALGORITHME</code>, <code>VARIABLES</code>, <code>DEBUT</code>, <code>FIN</code>, <code>ECRIRE("texte")</code>, <code>LIRE(x)</code>, <code>SI … ALORS … SINON SI … SINON … FIN SI</code>, <code>TANT QUE … FAIRE … FIN TANT QUE</code>, <code>POUR i DE 1 A 10 FAIRE … FIN POUR</code>, <code>REPETER … JUSQU'A</code>, <code>FAIRE … TANT QUE condition</code>, <code>SELON n FAIRE  1 : … 2 : … SINON : … FINSELON</code> (ou avec intervalles : <code>&gt;= 10 ET &lt; 12 : …</code>). Commentaire : <code>▶ texte</code> ou <code>// texte</code>. Affectation : <code>x ← 5</code> (ou <code>x &lt;- 5</code>, <code>x := 5</code>). Opérateurs : <code>+ - * / ^ div mod ET OU NON</code>. Tableaux : <code>t : tableau[5] de entier</code> (indices de 1 à 5). Ton code est enregistré tout seul sur cet appareil.</p>
-<p class="help" style="text-align:center">Version du 5 décembre 2026 · v6</p>
+
+<section class="cours" id="cours" aria-label="Cours d'algorithmique">
+<h2 class="ctitle">📘 Cours d'algorithmique</h2>
+<p class="cnote">D'après le cours INF1131 du Dr F. K. Gomis (UFR SET / UIDT). Touche un titre pour ouvrir ou fermer. Sous chaque exemple complet, « ▶ Essayer » le copie dans l'éditeur en haut.</p>
+
+<details class="chap"><summary>Chapitre 1 · Variables et instructions</summary><div class="cbody">
+
+<details><summary>1. Généralités</summary><div class="cbody">
+<p>Un <b>problème</b>, informatique ou non, est caractérisé par un ensemble de <b>données d'entrée</b> et des <b>résultats attendus</b>. Exemple : l'interprétation d'un numéro de CNI.</p>
+<div class="def"><b>Algorithme</b> : méthode logique de résolution d'un problème donné, en vue d'être développé dans un langage de programmation. C'est une suite logique d'actions à entreprendre pour aboutir à une solution finale.</div>
+<ul>
+<li>Dans des conditions d'exécution similaires (avec des données identiques), un algorithme fournit toujours le même résultat.</li>
+<li>Il utilise souvent un <b>pseudo-langage</b> (langage simplifié) pour décrire la méthode qui aboutit à la solution et présenter la logique d'action.</li>
+<li>La syntaxe du pseudo-langage est librement choisie par le développeur, mais elle respecte certaines règles et conventions usuelles.</li>
+</ul>
+<h4>Programme source, programme exécutable</h4>
+<ul>
+<li>Une fois l'algorithme écrit, on le traduit en un <b>programme source</b> : un fichier texte contenant la traduction de l'algorithme dans un langage de programmation, choisi selon le domaine d'application et les contraintes de l'algorithme.</li>
+<li>Le <b>compilateur</b> traduit le programme source en langage binaire du processeur. Le fichier obtenu est le <b>programme exécutable</b>.</li>
+<li>Programme source ⇒ compilation (traduction) ⇒ programme exécutable.</li>
+<li>Le programme source est compréhensible par les humains, le programme exécutable par la machine.</li>
+</ul>
+<h4>Algorithmique et programmation</h4>
+<ul>
+<li><b>Algorithmique</b> : discipline qui étudie la conception, l'analyse et l'efficacité des algorithmes.</li>
+<li><b>Programmation</b> : écrire des séquences d'instructions dans un langage de programmation compréhensible par les humains, tel que le C, qui seront traduites en instructions élémentaires exécutables par le processeur.</li>
+</ul>
+<h4>Mise en œuvre d'une application</h4>
+<ol>
+<li><b>Définition du problème</b> : déterminer toutes les informations disponibles et la forme des résultats désirés.</li>
+<li><b>Analyse du problème</b> : trouver le moyen de passer des données aux résultats.</li>
+<li><b>Écriture d'un algorithme</b> avec un pseudo-langage : rédiger une solution claire et non ambiguë.</li>
+<li><b>Traduction</b> de l'algorithme dans un langage de programmation : un programme est un algorithme exprimé dans un langage de programmation.</li>
+<li><b>Évaluation du programme</b> : vérifier la conformité des résultats obtenus avec ceux attendus.</li>
+</ol>
+<p class="eq">Problème ⇒ Algorithme ⇒ Programme ⇒ Résultats</p>
+</div></details>
+
+<details><summary>2. Notion de variable</summary><div class="cbody">
+<p>Les données d'un algorithme sont récupérées en mémoire centrale, à partir du clavier ou d'un autre périphérique d'entrée, puis traitées par le processeur qui exécute le programme. Toutes les données d'un programme sont mémorisées en mémoire centrale, dans des sortes de cases appelées <b>variables</b>.</p>
+<div class="def"><b>Variable</b> : une entité qui contient une information. Elle possède un <b>identifiant</b> (son nom), une <b>valeur</b> et un <b>type</b> qui caractérise l'ensemble des valeurs que peut prendre la variable.</div>
+<h4>Identificateur valide</h4>
+<ul>
+<li>C'est un nom attribué à une variable.</li>
+<li>Suite de caractères alphanumériques, sans espace.</li>
+<li>Le premier caractère doit être une lettre.</li>
+<li>Le nombre maximum de caractères dépend du langage utilisé.</li>
+</ul>
+<h4>Valeur et type</h4>
+<ul>
+<li>Plusieurs variables peuvent avoir la même valeur, mais une variable ne peut pas avoir plusieurs valeurs en même temps.</li>
+<li>Si la valeur d'une variable ne peut pas être modifiée, on parle de <b>constante</b>.</li>
+<li>À un type donné correspond un ensemble d'opérations définies pour ce type.</li>
+</ul>
+<table class="ct"><tr><th>Type</th><th>Sert à stocker</th></tr>
+<tr><td><code>entier</code></td><td>des nombres entiers</td></tr>
+<tr><td><code>réel</code></td><td>des nombres réels</td></tr>
+<tr><td><code>booléen</code></td><td>des valeurs booléennes (VRAI ou FAUX)</td></tr>
+<tr><td><code>caractère</code></td><td>des caractères alphabétiques et numériques</td></tr>
+<tr><td><code>chaine de caractères</code></td><td>des mots et des phrases</td></tr></table>
+</div></details>
+
+<details><summary>3. Opérations sur les variables</summary><div class="cbody">
+<h4>Déclaration</h4>
+<p>Pour qu'un programme utilise une variable, elle doit d'abord être <b>déclarée</b>. La déclaration indique deux choses : son <b>identifiant</b> (son nom) et son <b>type</b> (sa taille). L'identifiant doit être assez significatif pour qu'on reconnaisse sa fonction aisément. Selon le type, il faut réserver plus ou moins de place, et les opérations possibles sont différentes.</p>
+<h4>Opérateur, opérande, expression</h4>
+<p>Une <b>expression</b> est une combinaison d'opérateur(s) et d'opérande(s). Elle est évaluée durant l'exécution de l'algorithme et possède une valeur et un type. Dans <code>x + y</code> : <code>x</code> est l'opérande gauche, <code>+</code> l'opérateur, <code>y</code> l'opérande droite. Une expression peut aussi être booléenne (ou logique).</p>
+<h4>Opérations selon le type</h4>
+<table class="ct"><tr><th>Type</th><th>Opérations</th></tr>
+<tr><td>réel</td><td><code>+</code> <code>−</code> <code>*</code> <code>/</code> <code>^</code> et comparaisons <code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code> <code>=</code> <code>≠</code></td></tr>
+<tr><td>entier</td><td><code>+</code> <code>−</code> <code>*</code> <code>div</code> (division entière) <code>^</code> <code>mod</code> (modulo) et les mêmes comparaisons</td></tr>
+<tr><td>caractère</td><td>comparaisons <code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code> <code>=</code> <code>≠</code>, selon l'ordre du code ASCII : <code>'a' &lt; 'b' &lt; … &lt; 'z'</code> et <code>'A' &lt; 'B' &lt; … &lt; 'Z'</code></td></tr>
+<tr><td>booléen</td><td>comparaison <code>=</code> <code>≠</code>, négation <code>NON</code>, conjonction <code>ET</code>, disjonction <code>OU</code></td></tr>
+<tr><td>chaine de caractères</td><td>le sens d'un opérateur change avec le type : <code>+</code> est la <b>concaténation</b>. <code>"Abdou" + "laye"</code> vaut <code>"Abdoulaye"</code></td></tr></table>
+<h4>Expression booléenne</h4>
+<p>Expression dont l'évaluation donne VRAI ou FAUX. Elle est <b>simple</b> (<code>A &lt; B</code>) ou <b>complexe</b> (<code>(A &lt; B) OU (C &gt; D)</code>, <code>(A ET B) OU (NON C)</code>).</p>
+<table class="ct tv"><tr><th>A</th><th>B</th><th>NON A</th><th>A ET B</th><th>A OU B</th></tr>
+<tr><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td></tr>
+<tr><td>F</td><td>F</td><td>V</td><td>F</td><td>F</td></tr>
+<tr><td>V</td><td>F</td><td>F</td><td>F</td><td>V</td></tr>
+<tr><td>F</td><td>V</td><td>V</td><td>F</td><td>V</td></tr></table>
+</div></details>
+
+<details><summary>4. Syntaxe générale d'un algorithme</summary><div class="cbody">
+<div class="cx" data-s="struct"></div>
+</div></details>
+
+<details><summary>5. Instructions élémentaires</summary><div class="cbody">
+<div class="def"><b>Instruction</b> : un ordre élémentaire que peut exécuter directement l'ordinateur. Les plus courantes : l'<b>affectation</b>, l'<b>affichage</b> sur l'écran et la <b>saisie</b> au clavier.</div>
+<h4>L'affectation</h4>
+<p>Avec une variable, on ne peut faire que deux choses : obtenir son contenu (en la nommant) ou lui affecter un nouveau contenu avec l'opérateur <code>←</code>. L'expression peut être arithmétique, logique ou littérale, simple ou complexe. Après une affectation, l'ancienne valeur de la variable est perdue.</p>
+<div class="cx" data-s="affect"></div>
+<p><code>x ← x + 1</code> a un sens en programmation, alors que <code>x = x + 1</code> n'a aucun sens en mathématiques. En algorithmique, <code>←</code> sert à l'<b>affectation</b> et <code>=</code> à la <b>comparaison</b>.</p>
+<h4>Lecture : LIRE</h4>
+<p>Assigne à une variable une valeur entrée au clavier. Tant que l'utilisateur n'entre rien, le déroulement du programme est stoppé. <code>LIRE(x, y)</code> lit la première valeur saisie pour <code>x</code>, puis la deuxième pour <code>y</code>.</p>
+<div class="cx" data-s="lire"></div>
+<h4>Écriture : ECRIRE</h4>
+<p>Fournit des résultats sous une forme compréhensible pour l'utilisateur, à travers l'écran. Si <code>entier1</code> vaut 2 et <code>entier2</code> vaut 4, la dernière ligne affiche : <code>Le carré de 2 est 4</code>.</p>
+<div class="cx" data-s="ecrire"></div>
+<h4>Un exemple : la surface d'un cercle</h4>
+<p>Le symbole <code>▶</code> permet d'ajouter un commentaire à l'algorithme.</p>
+<div class="cx" data-k="cercle"></div>
+</div></details>
+</div></details>
+
+<details class="chap"><summary>Chapitre 2 · Les structures de contrôle</summary><div class="cbody">
+
+<details><summary>1. Les structures conditionnelles</summary><div class="cbody">
+<p>Jusqu'ici, les algorithmes sont constitués d'instructions exécutées les unes après les autres. Pour changer ce comportement strictement linéaire, on utilise des <b>structures de contrôle</b>. Les structures conditionnelles sont conçues grâce aux <b>expressions conditionnelles</b> (conditions), jugées vraies ou fausses.</p>
+<div class="def"><b>Expression conditionnelle</b> (ou logique, ou booléenne) : expression dont la valeur est soit VRAI soit FAUX.</div>
+<div class="cx" data-s="bool1"></div>
+<p><code>var1</code> et <code>var2</code> sont des variables de type booléen.</p>
+<h4>Structure conditionnelle stricte : SI … ALORS … FINSI</h4>
+<p>Si la condition est vraie, un traitement (une ou plusieurs instructions) est réalisé, puis le programme continue normalement.</p>
+<div class="cx" data-s="si1"></div>
+<h4>Structure conditionnelle alternative : SI … ALORS … SINON … FINSI</h4>
+<p>Si la condition est vraie, un traitement est réalisé ; si elle est fausse, une autre instruction est exécutée, puis le programme continue normalement.</p>
+<div class="cx" data-s="si2"></div>
+<h4>Bloc d'instructions</h4>
+<p>Un bloc d'instructions (bloc de code) est un ensemble d'instructions successives <b>indentées du même nombre de caractères</b> vers la droite.</p>
+<div class="cx" data-s="bloc"></div>
+<h4>Exemple (structure stricte)</h4>
+<p>Afficher la moyenne finale d'un étudiant après délibération : si la moyenne est supérieure ou égale à 9,5 (et inférieure à 10), le programme ajoute 0,5.</p>
+<div class="cx" data-k="delib1"></div>
+<p>Même algorithme avec une variable booléenne, puis avec une variable <code>bonus</code> :</p>
+<div class="cx" data-k="delib3"></div>
+<h4>Exemple (structure alternative)</h4>
+<p>Affirmer si un nombre saisi est pair ou impair.</p>
+<div class="cx" data-k="parite"></div>
+</div></details>
+
+<details><summary>2. Les structures itératives</summary><div class="cbody">
+<p>Une <b>structure répétitive</b> (boucle) permet de répéter un traitement (une instruction ou un bloc) autant de fois que nécessaire. Si le traitement est répété un nombre déterminé de fois, c'est une <b>boucle déterministe</b> ; tant qu'une condition est vraie, c'est une <b>boucle conditionnelle</b> (non déterministe).</p>
+<h4>La boucle déterministe POUR</h4>
+<p>On connaît à l'avance le nombre d'itérations. Elle se sert d'une variable, le <b>compteur de boucle</b>, pour compter les itérations. Le pas est un incrément ou un décrément.</p>
+<div class="cx" data-s="pour"></div>
+<p>Somme des n premiers entiers strictement positifs :</p>
+<div class="cx" data-k="somme"></div>
+<p>Somme des n premiers entiers positifs impairs (le pas est précisé) :</p>
+<div class="cx" data-k="impairs"></div>
+<h4>Les boucles conditionnelles</h4>
+<p>On ne connaît pas à l'avance le nombre d'itérations. Les trois plus courantes : <b>TANT QUE</b>, <b>FAIRE … TANT QUE</b> et <b>REPETER … JUSQU'A</b> (les deux dernières sont au chapitre 3).</p>
+<h4>La boucle TANT QUE</h4>
+<ul>
+<li>Boucle généraliste : elle s'exécute de <b>0 à N fois</b>.</li>
+<li>La condition est un <b>test de continuité</b> : tant qu'elle reste vraie, le traitement continue ; il s'arrête quand elle devient fausse.</li>
+<li>Elle est évaluée au début de chaque itération. Si elle est fausse dès le début, aucun traitement n'est réalisé.</li>
+</ul>
+<div class="cx" data-s="tq"></div>
+<p>Vérifier le mot de passe avant d'afficher « Bienvenue » :</p>
+<div class="cx" data-k="mdp"></div>
+<p>Avec un compteur de tentatives (initialisation, puis incrémentation) :</p>
+<div class="cx" data-k="mdp2"></div>
+<h4>TANT QUE, la boucle généraliste par excellence</h4>
+<p>C'est la principale boucle conditionnelle des langages de programmation, et la seule capable de remplacer toutes les autres. Quand elle remplace une boucle POUR, le compteur doit être initialisé et incrémenté (ou décrémenté) dans le traitement.</p>
+<div class="cx" data-s="tqinit"></div>
+<div class="cx" data-k="tq1"></div>
+<p>Version qui décrémente :</p>
+<div class="cx" data-k="tq2"></div>
+</div></details>
+</div></details>
+
+<details class="chap"><summary>Chapitre 3 · Approfondissement des structures de contrôle</summary><div class="cbody">
+
+<details><summary>1. Structures de contrôle complémentaires</summary><div class="cbody">
+<h4>Le choix multiple : SELON … FAIRE</h4>
+<p>Extension de la structure SI. Elle permet de choisir le traitement à effectuer en fonction de la <b>valeur</b> ou de l'<b>intervalle de valeurs</b> d'une variable ou d'une expression. Elle n'est pas disponible dans tous les langages ; elle remplace, quand c'est possible, une succession de SI.</p>
+<div class="cx" data-s="selon"></div>
+<p>Avec des constantes :</p>
+<div class="cx" data-k="selon1"></div>
+<p>Avec des caractères :</p>
+<div class="cx" data-k="selon2"></div>
+<p>Avec des intervalles :</p>
+<div class="cx" data-k="selon3"></div>
+<h4>La boucle FAIRE … TANT QUE</h4>
+<p>Variante de TANT QUE … FAIRE. La condition est évaluée à la <b>fin</b> du traitement : le traitement est donc exécuté <b>au moins une fois</b>. La condition est un test de continuité.</p>
+<div class="cx" data-s="dtqs"></div>
+<div class="cx" data-k="dtq"></div>
+<h4>La boucle REPETER … JUSQU'A</h4>
+<p>Semblable à FAIRE … TANT QUE, mais sa condition est un <b>test d'arrêt</b> : quand elle est vraie, la boucle s'arrête. Le traitement est exécuté au moins une fois.</p>
+<div class="cx" data-s="reps"></div>
+<div class="cx" data-k="rep"></div>
+<p><b>Remarque.</b> La condition d'arrêt de REPETER est la négation de la condition de continuité des deux boucles conditionnelles précédentes.</p>
+</div></details>
+
+<details><summary>2. Imbrication des structures de contrôle</summary><div class="cbody">
+<h4>Structures conditionnelles imbriquées</h4>
+<div class="cx" data-k="imb1"></div>
+<h4>Structures itératives imbriquées</h4>
+<p>On peut mettre une boucle à l'intérieur d'une autre : la boucle interne « tourne plus vite » que la boucle externe. <code>\n</code> permet d'aller à la ligne suivante (saut de ligne).</p>
+<div class="cx" data-k="imb2"></div>
+<p class="cnote">Quand ton code contient <code>"\n"</code>, l'éditeur suit exactement ton cours : <code>ECRIRE</code> ne passe pas à la ligne tout seul. Sans <code>"\n"</code>, chaque <code>ECRIRE</code> passe à la ligne.</p>
+</div></details>
+</div></details>
+</section>
 </div>
 
 <script>
@@ -318,7 +536,7 @@ function tokenize(src,line){
   while(i<src.length){re.lastIndex=i;const m=re.exec(src);
     if(!m)throw new AlgoError(line,`Je ne comprends pas « ${src.slice(i,i+12).trim()} ».`);
     i=re.lastIndex;
-    if(m[1])toks.push({t:'str',v:m[1].slice(1,-1)});
+    if(m[1])toks.push({t:'str',v:m[1].slice(1,-1).replace(/\\n/g,'\n')});
     else if(m[2])toks.push({t:'num',v:parseFloat(m[2])});
     else if(m[3]){const w=norm(m[3]);
       if(w==='et'||w==='ou'||w==='non'||w==='div'||w==='mod')toks.push({t:'op',v:w});
@@ -402,7 +620,9 @@ function caseHeader(t){
       if(!left||/^(afficher|[ée]crire|lire|si|sinon|tant|pour|r[ée]p[ée]ter|selon|fin|variables?|constantes?|algorithme|d[ée]but)\b/iu.test(left))return null;
       return {left,rest:t.slice(i+1).trim()}}}
   return null}
+function normSrc(s){return s.replace(/\u0338=/g,'≠').replace(/\u2217/g,'*').replace(/\u2212/g,'-').replace(/\u29F8/g,'/').replace(/\u2227/g,'^').replace(/[\u201C\u201D\u201E]/g,'"').replace(/[\u2018\u2019]/g,"'").replace(/\u00A0/g,' ')}
 function parse(src){
+  src=normSrc(src);
   const raw=src.split('\n').map((t,i)=>({n:i+1,t:stripComment(t).trim()})).filter(l=>l.t);
   let p=0;const decls=[];
   const RE={
@@ -421,6 +641,8 @@ function parse(src){
     if(RE.algo.test(t)){p++;continue}
     if(RE.vars.test(t)){sect='v';p++;continue}
     if(RE.consts.test(t)){sect='c';p++;continue}
+    {const mi=t.match(/^(variables?|constantes?)\s+(.+)$/iu);
+     if(mi&&!RE.algo.test(t)){sect=/^v/i.test(mi[1])?'v':'c';raw[p]={n,t:mi[2]};continue}}
     if(sect==='v'){
       const m=t.match(/^(.+?)\s*:\s*(.+)$/u);if(!m)throw new AlgoError(n,'Déclaration non comprise. Écris : nom : type (exemple : age : entier).');
       const names=m[1].split(',').map(s=>s.trim());
@@ -553,11 +775,15 @@ async function execute(src,io){
 /* ================= Interface ================= */
 let running=false,stopFlag=false,pending=null;
 function line(html,cls){const d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=html;$('out').appendChild(d);$('out').scrollTop=$('out').scrollHeight;return d}
+let rawMode=false,cur=null;
+function outRaw(t){const parts=String(t).split('\n');
+  parts.forEach((s,i)=>{if(i>0)cur=null;if(s===''&&i===parts.length-1)return;
+    if(!cur)cur=line('');cur.textContent+=s;$('out').scrollTop=$('out').scrollHeight})}
 const io={
-  out:t=>line(esc(t)||'&nbsp;'),
+  out:t=>rawMode?outRaw(t):line(esc(t)||'&nbsp;'),
   warn:t=>line('⚠️ '+esc(t),'err'),
   stopped:()=>stopFlag,
-  read:name=>new Promise(res=>{
+  read:name=>new Promise(res=>{cur=null;
     const d=line(`<span class="ok">${esc(name)} ?</span> <span class="ask"></span>`);
     const wrap=d.querySelector('.ask');wrap.style.display='inline-flex';
     const inp=document.createElement('input');inp.type='text';inp.setAttribute('aria-label','Valeur de '+name);wrap.appendChild(inp);inp.focus();
@@ -567,8 +793,8 @@ const io={
   })};
 async function go(){
   if(running)return;
-  running=true;stopFlag=false;$('run').hidden=true;$('stop').hidden=false;$('out').innerHTML='';
-  try{await execute($('src').value,io);if(!stopFlag)line('✔ Algorithme terminé.','ok')}
+  running=true;stopFlag=false;$('run').hidden=true;$('stop').hidden=false;$('out').innerHTML='';rawMode=/\\n/.test($('src').value);cur=null;
+  try{await execute($('src').value,io);cur=null;if(!stopFlag)line('✔ Algorithme terminé.','ok')}
   catch(e){if(e instanceof AlgoError){line(e.line?`❌ Ligne ${e.line} : ${esc(e.message)}`:`⛔ ${esc(e.message)}`,'err')}else{line('❌ Erreur inattendue : '+esc(e.message),'err');console.error(e)}}
   running=false;$('run').hidden=false;$('stop').hidden=true;
 }
@@ -589,4 +815,289 @@ setFS(FS);
 $('btnSet').addEventListener('click',()=>{$('setp').hidden=!$('setp').hidden});
 $('fsm').addEventListener('click',()=>setFS(FS-1));$('fsp').addEventListener('click',()=>setFS(FS+1));
 $('wipe').addEventListener('click',()=>{if(confirm('Effacer le code enregistré sur cet appareil ?')){$('new').click()}});
+
+/* ===== Cours ===== */
+const CX={
+cercle:`ALGORITHME calcul_surface
+CONSTANTES pi = 3.14
+VARIABLES rayon, surface : réel
+DEBUT
+    ▶ Ceci est algorithme de calcul de la surface d'un cercle quelconque
+    ECRIRE("Saisir le rayon du cercle : ")
+    LIRE(rayon)
+    surface ← pi ∗ rayon ∗ rayon
+    ECRIRE("La surface du cercle est : ", surface)
+FIN`,
+delib1:`ALGORITHME deliberation
+VARIABLES moyenne : réel
+DEBUT
+    ECRIRE("Veuillez saisir la moyenne : ")
+    LIRE(moyenne)
+    SI moyenne >= 9.5 ET moyenne < 10 ALORS
+        moyenne ← moyenne + 0.5
+    FINSI
+    ECRIRE("La moyenne finale est de : ", moyenne)
+FIN`,
+delib3:`ALGORITHME deliberation
+VARIABLES moyenne, bonus : réel
+          repechage : booléen
+DEBUT
+    ECRIRE("Veuillez saisir la moyenne : ")
+    LIRE(moyenne)
+    bonus ← 0 ▶ Initialisation
+    repechage ← moyenne >= 9.5 ET moyenne < 10
+    SI repechage ALORS
+        bonus ← 0.5
+    FINSI
+    moyenne ← moyenne + bonus
+    ECRIRE("La moyenne finale est de : ", moyenne)
+FIN`,
+parite:`ALGORITHME parite_nombre
+VARIABLES nombre : entier
+DEBUT
+    ECRIRE("Veuillez saisir un nombre : ")
+    LIRE(nombre)
+    SI nombre mod 2 = 0 ALORS
+        ECRIRE("Nombre pair ")
+    SINON
+        ECRIRE("Nombre impair ")
+    FINSI
+FIN`,
+somme:`ALGORITHME somme_entiers
+VARIABLES i, n, s : entier
+DEBUT
+    ECRIRE("Veuillez saisir le nombre d'entiers : ")
+    LIRE(n)
+    s ← 0
+    POUR i de 1 A n FAIRE ▶ i est le compteur de boucle
+        s ← s + i
+    FINPOUR
+    ECRIRE("La somme des ", n, " premiers entiers est : ", s)
+FIN`,
+impairs:`ALGORITHME somme_impairs
+VARIABLES i, n, s, f : entier
+DEBUT
+    ECRIRE("Veuillez saisir le nombre d'entiers : ")
+    LIRE(n)
+    f ← 2 ∗ n − 1
+    s ← 0
+    POUR i de 1 A f PAS DE 2 FAIRE ▶ le pas est précisé
+        s ← s + i
+    FINPOUR
+    ECRIRE("La somme des ", n, " premiers entiers impairs est : ", s)
+FIN`,
+mdp:`ALGORITHME controle_acces
+VARIABLES motDePasse : chaine de caractères
+DEBUT
+    ECRIRE("Veuillez saisir votre mot de passe : ")
+    LIRE(motDePasse)
+    TANT QUE motDePasse ̸= "LI12024" FAIRE
+        ECRIRE("Mot de passe incorrect, réessayer : ")
+        LIRE(motDePasse)
+    FINTANTQUE
+    ECRIRE("Bienvenue")
+FIN`,
+mdp2:`ALGORITHME controle_acces
+VARIABLES motDePasse : chaine de caractères
+          n : entier
+DEBUT
+    ECRIRE("Veuillez saisir votre mot de passe : ")
+    LIRE(motDePasse)
+    n ← 1 ▶ Initialisation du compteur
+    TANT QUE motDePasse ̸= "LI12024" FAIRE
+        ECRIRE("Mot de passe incorrect, réessayer : ")
+        LIRE(motDePasse)
+        n ← n + 1 ▶ Incrémentation du compteur
+    FINTANTQUE
+    ECRIRE("Vous avez effectué ", n, " tentatives")
+FIN`,
+tq1:`ALGORITHME somme_entiers
+VARIABLES i, n, s : entier
+DEBUT
+    ECRIRE("Veuillez saisir le nombre d'entiers : ")
+    LIRE(n)
+    s ← 0
+    i ← 1 ▶ initialisation du compteur
+    TANT QUE i <= n FAIRE
+        s ← s + i
+        i ← i + 1 ▶ incrémentation du compteur
+    FINTANTQUE
+    ECRIRE("La somme des ", n, " premiers entiers est : ", s)
+FIN`,
+tq2:`ALGORITHME somme_entiers
+VARIABLES i, n, s : entier
+DEBUT
+    ECRIRE("Veuillez saisir le nombre d'entiers : ")
+    LIRE(n)
+    s ← 0
+    i ← n ▶ initialisation du compteur
+    TANT QUE i > 0 FAIRE
+        s ← s + i
+        i ← i − 1 ▶ décrémentation du compteur
+    FINTANTQUE
+    ECRIRE("La somme des ", n, " premiers entiers est : ", s)
+FIN`,
+selon1:`ALGORITHME semestres
+VARIABLES semestre : entier
+DEBUT
+    ECRIRE("Semestre : ")
+    LIRE(semestre)
+    SELON semestre FAIRE
+        1 : ECRIRE("8 matières")
+        2 : ECRIRE("8 matières")
+        3 : ECRIRE("10 matières")
+        4 : ECRIRE("9 matières")
+        SINON
+            ECRIRE("Veuillez choisir un semestre du tronc commun")
+    FINSELON
+FIN`,
+selon2:`ALGORITHME vols
+VARIABLES destination : caractère
+DEBUT
+    ECRIRE("Destination (A, B, C ou D) : ")
+    LIRE(destination)
+    SELON destination FAIRE
+        'A' : ECRIRE("Accra")
+        'B' : ECRIRE("Bamako")
+        'C' : ECRIRE("Casablanca")
+        'D' : ECRIRE("Dakar")
+        SINON
+            ECRIRE("Désolé, pas de vol disponible")
+    FINSELON
+FIN`,
+selon3:`ALGORITHME appreciation
+VARIABLES moyenne : réel
+DEBUT
+    ▶ Lire la moyenne d'un étudiant et afficher l'appréciation correspondante
+    ECRIRE("Veuillez saisir la moyenne : ")
+    LIRE(moyenne)
+    SELON moyenne FAIRE
+        < 10 : ECRIRE("Insuffisant")
+        ≥ 10 ET < 12 : ECRIRE("Passable")
+        ≥ 12 ET < 14 : ECRIRE("Assez bien")
+        ≥ 14 ET < 16 : ECRIRE("Bien")
+        SINON
+            ECRIRE("Très bien")
+    FINSELON
+FIN`,
+dtq:`ALGORITHME somme
+VARIABLES nombre, s : entier
+DEBUT
+    s ← 0
+    FAIRE
+        ECRIRE("Veuillez saisir un nombre : ")
+        LIRE(nombre)
+        s ← s + nombre
+    TANT QUE (nombre ̸= 0)
+    ECRIRE("La somme des nombres saisis est ", s)
+FIN`,
+rep:`ALGORITHME somme
+VARIABLES nombre, s : entier
+DEBUT
+    s ← 0
+    REPETER
+        ECRIRE("Veuillez saisir un nombre : ")
+        LIRE(nombre)
+        s ← s + nombre
+    JUSQU'A (nombre = 0)
+    ECRIRE("La somme des nombres saisis est ", s)
+FIN`,
+imb1:`ALGORITHME sortie
+VARIABLES temperature : réel
+DEBUT
+    ECRIRE("Température : ")
+    LIRE(temperature)
+    SI temperature > 10 ET temperature < 25 ALORS
+        ECRIRE("Promenade")
+    SINON
+        SI temperature ≤ 10 ALORS
+            ECRIRE("Sortir en ville")
+        SINON
+            ECRIRE("Rester chez soi")
+        FINSI
+    FINSI
+FIN`,
+imb2:`ALGORITHME triangle
+VARIABLES i, j : entier
+DEBUT
+    POUR i DE 1 A 6 FAIRE
+        POUR j DE 1 A i FAIRE
+            ECRIRE("* ")
+        FINPOUR
+        ECRIRE("\\n")
+    FINPOUR
+FIN`
+};
+
+const SN={
+struct:`ALGORITHME nom_algorithme
+CONSTANTES nom_constante1 = valeur_constante1
+           nom_constante2 = valeur_constante2
+VARIABLES nomVariable1, nomVariable2 : typeVariable
+          nomVariable3, nomVariable4 : typeVariable
+DEBUT
+    Instruction 1
+    Instruction 2
+    ...
+    Instruction N
+FIN`,
+affect:`identifiant ← expression
+x ← x + 1`,
+lire:`LIRE(x)
+LIRE(x, y)`,
+ecrire:`ECRIRE(entier1)
+ECRIRE(entier1, entier2)
+ECRIRE("Bienvenue")
+ECRIRE("Le carré de ", entier1, " est ", entier2)`,
+bool1:`a ← 12
+b ← 19
+c ← 20
+d ← 40
+var1 ← (a < b)
+var2 ← (a < b) ET (c > d)`,
+si1:`SI temperature < 25 ALORS
+    ECRIRE("Promenade")
+FINSI`,
+si2:`SI temperature < 25 ALORS
+    ECRIRE("Promenade")
+SINON
+    ECRIRE("Regarder un film")
+FINSI`,
+bloc:`SI temperature < 25 ALORS
+    ECRIRE("Promenade")
+    ECRIRE("La température est de ", temperature)
+SINON
+    ECRIRE("Regarder un film")
+FINSI`,
+pour:`POUR <compteur> DE <val1> A <valN> [PAS DE <increment>] FAIRE
+    Traitement
+FINPOUR`,
+tq:`TANT QUE condition FAIRE
+    Traitement
+FINTANTQUE`,
+tqinit:`initialisation du compteur
+TANT QUE condition FAIRE
+    Traitement
+    incrémentation (ou décrémentation) du compteur
+FINTANTQUE`,
+selon:`SELON expression FAIRE
+    valeur 1 de l'expression : traitement 1
+    valeur 2 de l'expression : traitement 2
+    ...
+    valeur k de l'expression : traitement k
+    SINON traitement par défaut
+FINSELON`,
+dtqs:`FAIRE
+    Traitement
+TANT QUE (condition)`,
+reps:`REPETER
+    Traitement
+JUSQU'A (condition)`
+};
+document.querySelectorAll('.cx').forEach(el=>{
+  const k=el.dataset.k,code=k?CX[k]:SN[el.dataset.s];if(!code)return;
+  const pre=document.createElement('pre');pre.innerHTML=code.split('\n').map(hlLine).join('\n');el.appendChild(pre);
+  if(k){const b=document.createElement('button');b.type='button';b.className='btn alt';b.textContent='▶ Essayer dans l\'éditeur';
+    b.addEventListener('click',()=>{$('src').value=CX[k];$('src').dispatchEvent(new Event('input'));$('out').innerHTML='';window.scrollTo({top:0,behavior:'smooth'})});el.appendChild(b)}
+});
 </script></body></html>
