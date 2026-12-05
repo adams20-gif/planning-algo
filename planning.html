@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>adams_0_5</title>
+<meta name="apple-mobile-web-app-title" content="Adams 05">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#070b10">
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 :root{
@@ -231,7 +240,6 @@ textarea.big{width:100%;min-height:130px;font:inherit;font-size:14px;background:
   </div>
 </section>
 </div>
-<p class="note" style="text-align:center;margin:24px 0 0">Version du 4 décembre 2026 · v7</p>
 <div class="toast" id="toast" hidden></div>
 <div id="lightbox" hidden><img alt="Photo"></div>
 
@@ -808,4 +816,5 @@ $('photoIn').addEventListener('change',async()=>{
 });
 function renderAll(){renderToday();renderWeek();renderSettings();renderPhotos()}
 load();renderAll();renderLessons();renderQuiz();renderSpeaking();
-</script></body></html>
+</script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
+</body></html>

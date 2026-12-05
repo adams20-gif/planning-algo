@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Algo adams_0_5</title>
+<meta name="apple-mobile-web-app-title" content="Adams 05">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#070b10">
+
 <style>
 :root{
   --bg:#0a0f14; --card:#121a22; --ink:#e6f1f2; --mute:#8aa3ab; --line:#22303a;
@@ -1100,4 +1109,5 @@ document.querySelectorAll('.cx').forEach(el=>{
   if(k){const b=document.createElement('button');b.type='button';b.className='btn alt';b.textContent='▶ Essayer dans l\'éditeur';
     b.addEventListener('click',()=>{$('src').value=CX[k];$('src').dispatchEvent(new Event('input'));$('out').innerHTML='';window.scrollTo({top:0,behavior:'smooth'})});el.appendChild(b)}
 });
-</script></body></html>
+</script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
+</body></html>

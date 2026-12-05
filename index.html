@@ -1,10 +1,17 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Adams 05">
-<meta name="theme-color" content="#070b10">
 <title>adams_0_5</title>
+<meta name="apple-mobile-web-app-title" content="Adams 05">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#070b10">
+
 <style>
 :root{--bg:#070b10;--ink:#eafaf6;--mute:#8fb0aa;--accent:#19e3b1;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -42,4 +49,5 @@ a.tile:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     <a class="tile" href="algo.html"><span>🧮</span>Algo</a>
   </nav>
 </main>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
 </body></html>
