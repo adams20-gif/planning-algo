@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algo adams_0_5</title>
+<style>
+:root{
+  --bg:#0a0f14; --card:#121a22; --ink:#e6f1f2; --mute:#8aa3ab; --line:#22303a;
+  --accent:#19e3b1; --accent-ink:#04130f; --warn:#ff8a7a; --edit:#0e161d;
+  --kw:#ff9e3d; --sec:#6fa8ff; --ty:#c792ea; --str:#a5e075; --num:#f78c6c; --com:#6b7f86;
+  --mono:ui-monospace,"Cascadia Mono","Consolas","DejaVu Sans Mono",monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",sans-serif;font-size:15px;line-height:1.45;padding:16px}
+.wrap{max-width:1200px;margin:0 auto}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.brand{margin:0;font-size:22px;font-family:"Segoe UI Symbol","Noto Sans Math","Cambria Math",system-ui,sans-serif;overflow-wrap:anywhere}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+button,select{font:inherit}
+.btn{font-weight:600;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:9px 14px;border-radius:10px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--accent)}
+.btn.stop{background:transparent;color:var(--warn);border-color:var(--warn)}
+select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+@media (max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.panel h2{margin:0;padding:8px 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line)}
+.ed{position:relative;display:flex;height:520px;background:var(--edit)}
+.gut{width:44px;flex:none;background:#0b1217;color:#5d7680;font:14px/22px var(--mono);text-align:right;padding:10px 8px 10px 0;overflow:hidden;white-space:pre;user-select:none;border-right:1px solid var(--line)}
+.code{position:relative;flex:1;min-width:0}
+.code pre,.code textarea{position:absolute;inset:0;margin:0;padding:10px 12px;font:14px/22px var(--mono);tab-size:4;white-space:pre;overflow:auto;border:0;letter-spacing:0}
+.code pre{pointer-events:none;overflow:hidden;color:var(--ink)}
+.code textarea{background:transparent;color:transparent;caret-color:var(--accent);resize:none;outline:none}
+.code textarea::selection{background:rgba(25,227,177,.3);color:transparent}
+.k{color:var(--kw);font-weight:700}.s{color:var(--sec);font-weight:700}.t{color:var(--ty)}.q{color:var(--str)}.n{color:var(--num)}.c{color:var(--com);font-style:italic}
+.cur{background:rgba(111,168,255,.09)}
+#out{height:520px;overflow:auto;padding:10px 12px;font:14px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+#out .err{color:var(--warn);font-weight:700}
+#out .ok{color:var(--accent)}
+#out .ask{display:flex;gap:6px;align-items:center;margin:2px 0}
+#out .ask input{flex:1;min-width:0;background:var(--edit);color:var(--ink);border:1px solid var(--accent);border-radius:8px;padding:6px 8px;font:inherit}
+.help{margin-top:12px;color:var(--mute);font-size:13px}
+.help code{background:var(--card);padding:1px 5px;border-radius:5px;color:var(--ink)}
+</style></head><body>
+<div class="wrap">
+<header><h1 class="brand">么『𝖆𝖉𝖆𝖒𝖘_𝟬_𝟱』么 · Algo</h1><a class="btn alt" href="index.html" style="text-decoration:none">📅 Planning</a></header>
+<div class="bar">
+  <button class="btn" id="run" type="button">▶ Exécuter</button>
+  <button class="btn stop" id="stop" type="button" hidden>■ Arrêter</button>
+  <select id="ex" aria-label="Exemples"><option value="">📚 Exemples…</option></select>
+  <button class="btn alt" id="new" type="button">Nouveau</button>
+  <button class="btn alt" id="save" type="button">💾 Télécharger</button>
+  <label class="btn alt" style="cursor:pointer">📂 Ouvrir<input id="open" type="file" accept=".algo,.txt" hidden></label>
+</div>
+<div class="main">
+  <section class="panel"><h2>Éditeur</h2>
+    <div class="ed"><div class="gut" id="gut"></div>
+      <div class="code"><pre id="hl" aria-hidden="true"></pre><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Code de l'algorithme"></textarea></div></div></section>
+  <section class="panel"><h2>Résultat</h2><div id="out" aria-live="polite"></div></section>
+</div>
+<p class="help">Mots-clés (tu peux les écrire en minuscules, l'éditeur les affiche en MAJUSCULES) : <code>ALGORITHME</code>, <code>VARIABLES</code>, <code>DEBUT</code>, <code>FIN</code>, <code>ECRIRE("texte")</code>, <code>LIRE(x)</code>, <code>SI … ALORS … SINON SI … SINON … FIN SI</code>, <code>TANT QUE … FAIRE … FIN TANT QUE</code>, <code>POUR i DE 1 A 10 FAIRE … FIN POUR</code>, <code>REPETER … JUSQU'A</code>, <code>SELON n FAIRE  1 : … 2 : … SINON : … FINSELON</code> (ou avec intervalles : <code>&gt;= 10 ET &lt; 12 : …</code>). Commentaire : <code>▶ texte</code> ou <code>// texte</code>. Affectation : <code>x ← 5</code> (ou <code>x &lt;- 5</code>, <code>x := 5</code>). Opérateurs : <code>+ - * / ^ div mod ET OU NON</code>. Tableaux : <code>t : tableau[5] de entier</code> (indices de 1 à 5). Ton code est enregistré tout seul sur cet appareil.</p>
+<p class="help" style="text-align:center">Version du 5 décembre 2026 · v3</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ================= Exemples ================= */
+const EXEMPLES={
+'Bienvenue (nom et âge)':`ALGORITHME Bienvenue
+VARIABLES
+    nom : CHAINE DE CARACTÈRES
+    age : ENTIER
+DEBUT
+    ECRIRE("Quel est ton nom ?")
+    LIRE(nom)
+    ECRIRE("Quel est ton âge ?")
+    LIRE(age)
+    ECRIRE("Bienvenue ", nom, " ! Tu as ", age, " ans.")
+FIN`,
+'Rectangle (périmètre, surface)':`ALGORITHME Rectangle
+VARIABLES
+    longueur, largeur, perimetre, surface : RÉEL
+DEBUT
+    ECRIRE("Longueur :")
+    LIRE(longueur)
+    ECRIRE("Largeur :")
+    LIRE(largeur)
+    perimetre ← 2 * (longueur + largeur)
+    surface ← longueur * largeur
+    ECRIRE("Le périmètre est ", perimetre)
+    ECRIRE("La surface est ", surface)
+FIN`,
+'Puissance x puissance y':`ALGORITHME Puissance
+VARIABLES
+    x, y, i, resultat : ENTIER
+DEBUT
+    ECRIRE("Valeur de x :")
+    LIRE(x)
+    ECRIRE("Valeur de y (positive) :")
+    LIRE(y)
+    resultat ← 1
+    POUR i DE 1 A y FAIRE
+        resultat ← resultat * x
+    FIN POUR
+    ECRIRE("Le résultat est ", resultat)
+FIN`,
+'Opérations de base':`ALGORITHME Operations
+VARIABLES
+    a, b : ENTIER
+DEBUT
+    ECRIRE("Valeur de a :")
+    LIRE(a)
+    ECRIRE("Valeur de b :")
+    LIRE(b)
+    ECRIRE("Somme : ", a + b)
+    ECRIRE("Différence : ", a - b)
+    ECRIRE("Produit : ", a * b)
+    SI b <> 0 ALORS
+        ECRIRE("Quotient : ", a / b)
+        ECRIRE("Division entière : ", a DIV b)
+        ECRIRE("Reste : ", a MOD b)
+    SINON
+        ECRIRE("Division par zéro impossible")
+    FIN SI
+FIN`,
+'Pair ou impair':`ALGORITHME PairImpair
+VARIABLES
+    n : ENTIER
+DEBUT
+    ECRIRE("Donne un entier :")
+    LIRE(n)
+    SI n MOD 2 = 0 ALORS
+        ECRIRE("Le nombre est pair")
+    SINON
+        ECRIRE("Le nombre est impair")
+    FIN SI
+FIN`,
+'Positif, négatif ou nul (SI … SINON SI)':`ALGORITHME Signe
+VARIABLES
+    n : ENTIER
+DEBUT
+    ECRIRE("Donne un entier :")
+    LIRE(n)
+    SI n > 0 ALORS
+        ECRIRE("Le nombre est positif")
+    SINON SI n < 0 ALORS
+        ECRIRE("Le nombre est négatif")
+    SINON
+        ECRIRE("Le nombre est nul")
+    FIN SI
+FIN`,
+'Somme des N premiers entiers (TANT QUE)':`ALGORITHME Somme
+VARIABLES
+    n, i, somme : ENTIER
+DEBUT
+    ECRIRE("Valeur de N :")
+    LIRE(n)
+    somme ← 0
+    i ← 1
+    TANT QUE i <= n FAIRE
+        somme ← somme + i
+        i ← i + 1
+    FIN TANT QUE
+    ECRIRE("La somme est ", somme)
+FIN`,
+'Appréciation (SELON avec intervalles)':`ALGORITHME appreciation
+VARIABLES
+    moyenne : REEL
+DEBUT
+    ▶ Lire la moyenne d'un étudiant et afficher l'appréciation correspondante
+    ECRIRE("Veuillez saisir la moyenne : ")
+    LIRE(moyenne)
+    SELON moyenne FAIRE
+        < 10 : ECRIRE("Insuffisant")
+        >= 10 ET < 12 : ECRIRE("Passable")
+        >= 12 ET < 14 : ECRIRE("Assez bien")
+        >= 14 ET < 16 : ECRIRE("Bien")
+        SINON : ECRIRE("Très bien")
+    FINSELON
+FIN`,
+'Jour de la semaine (SELON)':`ALGORITHME Jour
+VARIABLES
+    n : ENTIER
+DEBUT
+    ECRIRE("Donne un numéro de 1 à 7 :")
+    LIRE(n)
+    SELON n FAIRE
+        1 : ECRIRE("Lundi")
+        2 : ECRIRE("Mardi")
+        3 : ECRIRE("Mercredi")
+        4 : ECRIRE("Jeudi")
+        5 : ECRIRE("Vendredi")
+        6, 7 :
+            ECRIRE("C'est le week-end")
+            ECRIRE("Repose-toi bien")
+        SINON : ECRIRE("Numéro invalide")
+    FIN SELON
+FIN`,
+'Maximum d\'un tableau':`ALGORITHME Maximum
+VARIABLES
+    t : TABLEAU[5] DE ENTIER
+    i, max : ENTIER
+DEBUT
+    POUR i DE 1 A 5 FAIRE
+        ECRIRE("Valeur numéro ", i, " :")
+        LIRE(t[i])
+    FIN POUR
+    max ← t[1]
+    POUR i DE 2 A 5 FAIRE
+        SI t[i] > max ALORS
+            max ← t[i]
+        FIN SI
+    FIN POUR
+    ECRIRE("Le maximum est ", max)
+FIN`,
+'REPETER … JUSQU\'A (mot de passe)':`ALGORITHME MotDePasse
+VARIABLES
+    essai : CHAINE DE CARACTÈRES
+DEBUT
+    REPETER
+        ECRIRE("Mot de passe (indice : algo) :")
+        LIRE(essai)
+    JUSQU'A essai = "algo"
+    ECRIRE("Accès autorisé !")
+FIN`
+};
+Object.keys(EXEMPLES).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;$('ex').appendChild(o)});
+
+/* ================= Coloration ================= */
+const KW=new Set(['selon','algorithme','debut','fin','finsi','fintantque','finpour','finselon','sinon','repeter','jusqua','afficher','ecrire','lire','et','ou','non','div','mod','vrai','faux','retourner']);
+const TYPES=new Set(['entier','reel','booleen','logique','caractere','caracteres','chaine','texte','tableau']);
+function hlLine(line){
+  const n0=norm(line.trim());
+  const first=n0.split(/[^a-z_]/)[0];
+  const allow=new Set();
+  if(first==='pour'){['pour','de','a','pas','faire'].forEach(x=>allow.add(x))}
+  if(first==='fin'){['si','tant','que','pour','selon'].forEach(x=>allow.add(x))}
+  if(first==='selon'){['selon','faire'].forEach(x=>allow.add(x))}
+  if(first==='tant'){['tant','que','faire'].forEach(x=>allow.add(x))}
+  if(first==='si'||first==='sinon'){['si','alors'].forEach(x=>allow.add(x))}
+  if(n0.includes('tableau'))allow.add('de');
+  let out='',i=0;
+  const re=/\/\/.*|▶.*|"[^"\n]*"?|'[^'\n]*'?|\d+(?:\.\d+)?|[\p{L}_][\p{L}\d_'’]*|\s+|./uy;
+  while(i<line.length){
+    re.lastIndex=i;const m=re.exec(line);if(!m){out+=esc(line[i]);i++;continue}
+    const t=m[0];i+=t.length;let cls='';
+    if(t.startsWith('//')||t[0]==='▶')cls='c';
+    else if(t[0]==='"'||(t[0]==="'"&&t.length>1&&/^'[^']*'?$/.test(t)&&!/^[\p{L}]/u.test(t)))cls='q';
+    else if(/^\d/.test(t))cls='n';
+    else if(/^[\p{L}_]/u.test(t)){
+      const w=norm(t).replace(/['’]/g,'');
+      if(w==='variables'||w==='variable'||w==='constantes')cls='s';
+      else if(TYPES.has(w))cls='t';
+      else if(KW.has(w)||allow.has(w))cls='k';
+    }
+    out+=cls?`<span class="${cls}">${esc(cls==='k'||cls==='s'?norm(t).toUpperCase():cls==='t'?t.toUpperCase():t)}</span>`:esc(t);
+  }
+  return out;
+}
+function refresh(){
+  const v=$('src').value,lines=v.split('\n');
+  $('hl').innerHTML=lines.map(hlLine).join('\n')+'\n';
+  $('gut').textContent=lines.map((_,i)=>i+1).join('\n');
+  syncScroll();
+}
+function syncScroll(){const t=$('src');$('hl').scrollTop=t.scrollTop;$('hl').scrollLeft=t.scrollLeft;$('gut').scrollTop=t.scrollTop}
+$('src').addEventListener('input',()=>{refresh();try{localStorage.setItem('algo.src',$('src').value)}catch(e){}});
+$('src').addEventListener('scroll',syncScroll);
+$('src').addEventListener('keydown',e=>{
+  const t=e.target;
+  if(e.key==='Tab'){e.preventDefault();t.setRangeText('    ',t.selectionStart,t.selectionEnd,'end');t.dispatchEvent(new Event('input'))}
+  if(e.key==='Enter'&&!e.ctrlKey){
+    e.preventDefault();
+    const pos=t.selectionStart,before=t.value.slice(0,pos),ln=before.slice(before.lastIndexOf('\n')+1);
+    let ind=ln.match(/^\s*/)[0];
+    if(/(alors|faire|sinon|début|debut|répéter|repeter|variables)\s*$/i.test(ln.trim())&&!/^\s*fin/i.test(ln))ind+='    ';
+    t.setRangeText('\n'+ind,pos,t.selectionEnd,'end');t.dispatchEvent(new Event('input'));
+  }
+  if(e.key==='Enter'&&e.ctrlKey){e.preventDefault();$('run').click()}
+});
+
+/* ================= Interpréteur ================= */
+class AlgoError extends Error{constructor(line,msg){super(msg);this.line=line}}
+const TYPEMAP=t=>{const n=norm(t).replace(/\s+/g,' ').trim();
+  if(n==='entier')return 'entier';if(n==='reel')return 'reel';
+  if(/^(chaine( de caracteres?)?|texte|chaine)$/.test(n))return 'chaine';
+  if(n==='booleen'||n==='logique')return 'bool';if(/^caracteres?$/.test(n))return 'car';return null};
+
+/* --- expressions --- */
+function tokenize(src,line){
+  const toks=[],re=/\s*(?:("[^"]*"|'[^']*')|(\d+(?:\.\d+)?)|([\p{L}_][\p{L}\d_]*)|(<=|>=|<>|!=|≠|≤|≥|==|=|<|>|\+|-|\*|\/|\^|%|\(|\)|\[|\]|,))/uy;
+  let i=0;src=src.trim();
+  while(i<src.length){re.lastIndex=i;const m=re.exec(src);
+    if(!m)throw new AlgoError(line,`Je ne comprends pas « ${src.slice(i,i+12).trim()} ».`);
+    i=re.lastIndex;
+    if(m[1])toks.push({t:'str',v:m[1].slice(1,-1)});
+    else if(m[2])toks.push({t:'num',v:parseFloat(m[2])});
+    else if(m[3]){const w=norm(m[3]);
+      if(w==='et'||w==='ou'||w==='non'||w==='div'||w==='mod')toks.push({t:'op',v:w});
+      else if(w==='vrai'||w==='true')toks.push({t:'bool',v:true});
+      else if(w==='faux'||w==='false')toks.push({t:'bool',v:false});
+      else toks.push({t:'id',v:m[3]});}
+    else toks.push({t:'op',v:m[4]});}
+  return toks;
+}
+const FUNCS={racine:Math.sqrt,sqrt:Math.sqrt,abs:Math.abs,ent:Math.floor,arrondi:Math.round,min:Math.min,max:Math.max,
+  longueur:s=>String(s).length,hasard:n=>Math.floor(Math.random()*n),majuscule:s=>String(s).toUpperCase(),minuscule:s=>String(s).toLowerCase()};
+function parseExpr(src,line){
+  const T=tokenize(src,line);let p=0;
+  const peek=()=>T[p],eat=()=>T[p++];
+  const isOp=v=>T[p]&&T[p].t==='op'&&T[p].v===v;
+  const err=m=>{throw new AlgoError(line,m)};
+  function orE(){let l=andE();while(isOp('ou')){p++;const r=andE(),a=l;l=env=>a(env)||r(env)}return l}
+  function andE(){let l=notE();while(isOp('et')){p++;const r=notE(),a=l;l=env=>a(env)&&r(env)}return l}
+  function notE(){if(isOp('non')){p++;const x=notE();return env=>!x(env)}return cmpE()}
+  function cmpE(){let l=addE();
+    while(T[p]&&T[p].t==='op'&&['=','==','<>','!=','≠','<','>','<=','>=','≤','≥'].includes(T[p].v)){
+      const o=eat().v,r=addE(),a=l;
+      l=env=>{const x=a(env),y=r(env);switch(o){case '=':case '==':return x===y;case '<>':case '!=':case '≠':return x!==y;case '<':return x<y;case '>':return x>y;case '<=':case '≤':return x<=y;default:return x>=y}}}
+    return l}
+  function addE(){let l=mulE();while(isOp('+')||isOp('-')){const o=eat().v,r=mulE(),a=l;
+    l=env=>{const x=a(env),y=r(env);if(o==='+'){return (typeof x==='string'||typeof y==='string')?String(x)+String(y):x+y}return x-y}}return l}
+  function mulE(){let l=unE();while(isOp('*')||isOp('/')||isOp('div')||isOp('mod')||isOp('%')){const o=eat().v,r=unE(),a=l;
+    l=env=>{const x=a(env),y=r(env);if((o==='/'||o==='div'||o==='mod'||o==='%')&&y===0)throw new AlgoError(line,'Division par zéro.');
+      if(o==='*')return x*y;if(o==='/')return x/y;if(o==='div')return Math.trunc(x/y);return x%y}}return l}
+  function unE(){if(isOp('-')){p++;const x=unE();return env=>-x(env)}if(isOp('+')){p++;return unE()}return powE()}
+  function powE(){const b=prim();if(isOp('^')){p++;const e=unE();return env=>Math.pow(b(env),e(env))}return b}
+  function prim(){const t=eat();if(!t)err('Expression incomplète.');
+    if(t.t==='num'||t.t==='str'||t.t==='bool'){const v=t.v;return()=>v}
+    if(t.t==='op'&&t.v==='('){const e=orE();if(!isOp(')'))err('Il manque une parenthèse fermante « ) ».');p++;return e}
+    if(t.t==='id'){
+      const name=t.v,key=norm(name);
+      if(isOp('(')){p++;const args=[];if(!isOp(')')){args.push(orE());while(isOp(',')){p++;args.push(orE())}}
+        if(!isOp(')'))err('Il manque une parenthèse fermante « ) ».');p++;
+        const f=FUNCS[key];if(!f)err(`Fonction inconnue : ${name}.`);return env=>f(...args.map(a=>a(env)))}
+      if(isOp('[')){p++;const idx=orE();if(!isOp(']'))err('Il manque « ] ».');p++;return env=>getCell(env,name,idx(env),line)}
+      return env=>getVar(env,name,line)}
+    err(`Symbole inattendu « ${t.v} ».`)}
+  const e=orE();if(p<T.length)err(`Je ne comprends pas « ${T[p].v} ».`);return e;
+}
+function lookup(env,name,line){const k=norm(name);if(!env.has(k))throw new AlgoError(line,`La variable « ${name} » n'est pas déclarée.`);return env.get(k)}
+function getVar(env,name,line){const v=lookup(env,name,line);
+  if(v.arr)throw new AlgoError(line,`« ${name} » est un tableau : utilise ${name}[indice].`);
+  if(v.val===undefined)throw new AlgoError(line,`La variable « ${name} » n'a pas de valeur (pense à lui donner une valeur ou à la lire).`);return v.val}
+function getCell(env,name,i,line){const v=lookup(env,name,line);if(!v.arr)throw new AlgoError(line,`« ${name} » n'est pas un tableau.`);
+  if(!Number.isInteger(i)||i<v.lo||i>v.hi)throw new AlgoError(line,`Indice ${i} hors du tableau ${name}[${v.lo}..${v.hi}].`);
+  const x=v.arr[i-v.lo];if(x===undefined)throw new AlgoError(line,`${name}[${i}] n'a pas de valeur.`);return x}
+const TN={entier:'entier',reel:'réel',chaine:'chaîne de caractères',bool:'booléen',car:'caractère'};
+function check(type,val,name,line){
+  const bad=()=>{throw new AlgoError(line,`« ${name} » est de type ${TN[type]} : la valeur ${typeof val==='string'?'"'+val+'"':val} ne convient pas.`)};
+  if(type==='entier'){if(typeof val!=='number'||!Number.isInteger(val))bad()}
+  else if(type==='reel'){if(typeof val!=='number'||!isFinite(val))bad()}
+  else if(type==='chaine'){if(typeof val!=='string')bad()}
+  else if(type==='car'){if(typeof val!=='string'||val.length!==1)bad()}
+  else if(type==='bool'){if(typeof val!=='boolean')bad()}
+}
+function splitTop(s){const out=[];let d=0,q=null,cur='';
+  for(const ch of s){if(q){cur+=ch;if(ch===q)q=null;continue}
+    if(ch==='"'||ch==="'"){q=ch;cur+=ch;continue}
+    if(ch==='('||ch==='[')d++;if(ch===')'||ch===']')d--;
+    if(ch===','&&d===0){out.push(cur.trim());cur='';continue}cur+=ch}
+  if(cur.trim())out.push(cur.trim());return out}
+function unwrap(s){s=s.trim();if(s[0]!=='('||s[s.length-1]!==')')return s;let d=0,q=null;
+  for(let i=0;i<s.length;i++){const ch=s[i];if(q){if(ch===q)q=null;continue}if(ch==='"'||ch==="'"){q=ch;continue}
+    if(ch==='(')d++;if(ch===')'){d--;if(d===0&&i<s.length-1)return s}}return s.slice(1,-1)}
+function stripComment(l){let q=null;for(let i=0;i<l.length;i++){const ch=l[i];if(q){if(ch===q)q=null;continue}if(ch==='"'){q=ch;continue}if((ch==='/'&&l[i+1]==='/')||ch==='▶')return l.slice(0,i)}return l}
+
+/* --- analyse (syntaxe) --- */
+function caseHeader(t){
+  let q=null,d=0;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch===q)q=null;continue}
+    if(ch==='"'||ch==="'"){q=ch;continue}
+    if(ch==='('||ch==='[')d++;if(ch===')'||ch===']')d--;
+    if(ch===':'&&d===0&&t[i+1]!=='='){
+      const left=t.slice(0,i).trim();
+      if(!left||/^(afficher|[ée]crire|lire|si|sinon|tant|pour|r[ée]p[ée]ter|selon|fin|variables?|constantes?|algorithme|d[ée]but)\b/iu.test(left))return null;
+      return {left,rest:t.slice(i+1).trim()}}}
+  return null}
+function parse(src){
+  const raw=src.split('\n').map((t,i)=>({n:i+1,t:stripComment(t).trim()})).filter(l=>l.t);
+  let p=0;const decls=[];
+  const RE={
+    algo:/^algorithme\b/iu,vars:/^variables?\s*:?$/iu,consts:/^constantes?\s*:?$/iu,debut:/^d[ée]but$/iu,fin:/^fin$/iu,
+    si:/^si\s+(.+?)\s+alors$/iu,sinonsi:/^sinon\s+si\s+(.+?)\s+alors$/iu,sinon:/^sinon$/iu,finsi:/^fin\s*si$/iu,
+    tq:/^tant\s+que\s+(.+?)\s+faire$/iu,fintq:/^fin\s*tant\s*que$/iu,
+    pour:/^pour\s+([\p{L}_][\p{L}\d_]*)\s*(?:de|←|<-|:=|=)\s*(.+?)\s+(?:à|a|jusqu['’]?à)\s+(.+?)(?:\s+pas\s+(?:de\s+)?(.+?))?\s+faire$/iu,finpour:/^fin\s*pour$/iu,
+    rep:/^r[ée]p[ée]ter$/iu,jusqua:/^jusqu['’]?\s*[àa]\s+(.+)$/iu,
+    selon:/^selon\s+(.+?)\s+faire$/iu,fselon:/^fin\s*selon$/iu,sinonc:/^sinon\s*:?\s*(.*)$/iu,caseh:{test:t=>!!caseHeader(t)},
+    aff:/^(?:afficher|[ée]crire)\b\s*(.*)$/iu,lire:/^lire\b\s*(.*)$/iu,
+    set:/^(.+?)\s*(?:←|<-|:=)\s*(.+)$/u};
+  // en-tête et déclarations
+  let sect=null;
+  while(p<raw.length&&!RE.debut.test(raw[p].t)){
+    const {n,t}=raw[p];
+    if(RE.algo.test(t)){p++;continue}
+    if(RE.vars.test(t)){sect='v';p++;continue}
+    if(RE.consts.test(t)){sect='c';p++;continue}
+    if(sect==='v'){
+      const m=t.match(/^(.+?)\s*:\s*(.+)$/u);if(!m)throw new AlgoError(n,'Déclaration non comprise. Écris : nom : type (exemple : age : entier).');
+      const names=m[1].split(',').map(s=>s.trim());
+      names.forEach(nm=>{if(!/^[\p{L}_][\p{L}\d_]*$/u.test(nm))throw new AlgoError(n,`Nom de variable invalide : « ${nm} ».`)});
+      const ta=m[2].trim().match(/^tableau\s*\[\s*(?:(-?\d+)\s*\.\.\s*)?(\d+)\s*\]\s*(?:de|d')\s*(.+)$/iu);
+      if(ta){const ty=TYPEMAP(ta[3]);if(!ty)throw new AlgoError(n,`Type inconnu : « ${ta[3]} ».`);
+        const lo=ta[1]!==undefined?Number(ta[1]):1,hi=Number(ta[2]);decls.push({n,names,type:ty,arr:true,lo,hi})}
+      else{const ty=TYPEMAP(m[2]);if(!ty)throw new AlgoError(n,`Type inconnu : « ${m[2]} ». Types possibles : entier, réel, chaine de caractères, booléen, caractère.`);decls.push({n,names,type:ty})}
+      p++;continue}
+    if(sect==='c'){const m=t.match(/^([\p{L}_][\p{L}\d_]*)\s*(?:=|←|<-|:=)\s*(.+)$/u);if(!m)throw new AlgoError(n,'Constante non comprise. Écris : NOM = valeur.');
+      decls.push({n,names:[m[1]],konst:parseExpr(m[2],n)});p++;continue}
+    throw new AlgoError(n,'Ligne inattendue avant « DEBUT ». As-tu écrit « Variables » ?');
+  }
+  if(p>=raw.length)throw new AlgoError(raw.length?raw[raw.length-1].n:1,'Il manque le mot « DEBUT ».');
+  p++;
+  function block(ends){
+    const out=[];
+    while(p<raw.length){
+      const {n,t}=raw[p];
+      for(const e of ends)if(RE[e].test(t))return {stmts:out,end:e,m:t.match(RE[e]),n};
+      p++;let m;
+      if((m=t.match(RE.si))){out.push(ifStmt(n,m[1]));continue}
+      if((m=t.match(RE.tq))){const b=block(['fintq']);if(!b.end)throw new AlgoError(n,'Il manque « FIN TANT QUE ».');p++;out.push({k:'tq',n,c:parseExpr(m[1],n),b:b.stmts});continue}
+      if((m=t.match(RE.selon))){out.push(selonStmt(n,m[1]));continue}
+      if((m=t.match(RE.pour))){const b=block(['finpour']);if(!b.end)throw new AlgoError(n,'Il manque « FIN POUR ».');p++;
+        out.push({k:'pour',n,v:m[1],a:parseExpr(m[2],n),z:parseExpr(m[3],n),s:m[4]?parseExpr(m[4],n):null,b:b.stmts});continue}
+      if(RE.rep.test(t)){const b=block(['jusqua']);if(!b.end)throw new AlgoError(n,'Il manque « JUSQU\'À condition ».');p++;out.push({k:'rep',n,c:parseExpr(b.m[1],b.n),b:b.stmts});continue}
+      if((m=t.match(RE.aff))){let r=m[1];r=unwrap(r);out.push({k:'aff',n,a:splitTop(r).map(x=>parseExpr(x,n))});continue}
+      if((m=t.match(RE.lire))){const r=unwrap(m[1]);const tg=splitTop(r);if(!tg.length)throw new AlgoError(n,'Lire quoi ? Écris Lire(nom_de_variable).');out.push({k:'lire',n,t:tg.map(x=>target(x,n))});continue}
+      if((m=t.match(RE.set))){out.push({k:'set',n,t:target(m[1],n),e:parseExpr(m[2],n)});continue}
+      if(RE.fin.test(t)&&ends.length){const need={finsi:'FIN SI',fintq:'FIN TANT QUE',finpour:'FIN POUR',fselon:'FIN SELON',jusqua:'JUSQU\'À …'}[ends[ends.length-1]]||'la fin du bloc';throw new AlgoError(n,`Il manque « ${need} » avant ce « Fin ».`)}
+      if(RE.fin.test(t)||RE.finsi.test(t)||RE.fintq.test(t)||RE.finpour.test(t)||RE.sinon.test(t)||RE.sinonsi.test(t)||RE.jusqua.test(t))throw new AlgoError(n,`« ${t} » est de trop ici (il n'y a pas de bloc ouvert).`);
+      throw new AlgoError(n,`Je ne comprends pas cette ligne : « ${t} ».`);
+    }
+    return {stmts:out,end:null};
+  }
+  function selonStmt(n0,expr){
+    const cases=[];let def=null;
+    for(;;){
+      if(p>=raw.length)throw new AlgoError(n0,'Il manque « FIN SELON ».');
+      const {n,t}=raw[p];
+      if(RE.fselon.test(t)){p++;break}
+      const ms=t.match(RE.sinonc);
+      if(ms){if(ms[1])raw[p]={n,t:ms[1]};else p++;
+        const b=block(['caseh','sinonc','fselon']);if(!b.end)throw new AlgoError(n0,'Il manque « FIN SELON ».');def=b.stmts;continue}
+      const h=caseHeader(t);
+      if(!h)throw new AlgoError(n,'Dans un SELON, chaque cas s\'écrit : valeur : traitement (exemple : 1 : ECRIRE("un") ou >= 10 ET < 12 : ECRIRE("Passable")).');
+      if(h.rest)raw[p]={n,t:h.rest};else p++;
+      const b=block(['caseh','sinonc','fselon']);if(!b.end)throw new AlgoError(n0,'Il manque « FIN SELON ».');
+      if(/^\s*(<=|>=|<>|!=|≠|≤|≥|<|>)/.test(h.left)){
+        const parts=h.left.split(/\s+(et|ou)\s+/i);let sx='';
+        for(let k=0;k<parts.length;k++){const q=parts[k];
+          if(k%2)sx+=' '+q.toLowerCase()+' ';
+          else sx+=/^\s*(<=|>=|<>|!=|≠|≤|≥|<|>)/.test(q)?'('+expr+') '+q.trim():'('+q.trim()+')'}
+        cases.push({v:[parseExpr(sx,n)],cond:true,b:b.stmts});
+      }else cases.push({v:splitTop(h.left).map(x=>parseExpr(x,n)),b:b.stmts});
+    }
+    return {k:'selon',n:n0,e:parseExpr(expr,n0),cases,def};
+  }
+  function ifStmt(n0,cond){
+    const branches=[];let c=parseExpr(cond,n0),els=null;
+    for(;;){
+      const b=block(['sinonsi','sinon','finsi']);
+      if(!b.end)throw new AlgoError(n0,'Il manque « FIN SI ».');
+      branches.push({c,b:b.stmts});
+      p++;
+      if(b.end==='finsi')break;
+      if(b.end==='sinonsi'){c=parseExpr(b.m[1],b.n);continue}
+      const e=block(['finsi']);if(!e.end)throw new AlgoError(n0,'Il manque « FIN SI ».');p++;els=e.stmts;break;
+    }
+    return {k:'si',n:n0,br:branches,els};
+  }
+  function target(s,n){const m=s.trim().match(/^([\p{L}_][\p{L}\d_]*)\s*(?:\[(.+)\])?$/u);if(!m)throw new AlgoError(n,`« ${s} » n'est pas une variable.`);
+    return {name:m[1],idx:m[2]?parseExpr(m[2],n):null}}
+  const main=block(['fin']);
+  if(!main.end)throw new AlgoError(raw[raw.length-1].n,'Il manque le mot « FIN » à la fin.');
+  return {decls,prog:main.stmts};
+}
+
+/* --- exécution --- */
+async function execute(src,io){
+  const {decls,prog}=parse(src);
+  const env=new Map();let steps=0;
+  const tick=async()=>{if(io.stopped())throw new AlgoError(0,'Exécution arrêtée.');if(++steps>3e6)throw new AlgoError(0,'Trop d\'étapes : ton algorithme tourne peut-être sans fin (boucle infinie ?).');if(steps%4000===0)await new Promise(r=>setTimeout(r));};
+  decls.forEach(d=>{
+    if(d.konst){const v=d.konst(env);env.set(norm(d.names[0]),{type:typeof v==='number'?(Number.isInteger(v)?'entier':'reel'):typeof v==='boolean'?'bool':'chaine',val:v,konst:true});return}
+    d.names.forEach(nm=>{const k=norm(nm);if(env.has(k))throw new AlgoError(d.n,`« ${nm} » est déclarée deux fois.`);
+      env.set(k,d.arr?{type:d.type,arr:new Array(d.hi-d.lo+1),lo:d.lo,hi:d.hi}:{type:d.type,val:undefined})})});
+  function assign(tg,val,line){
+    const v=lookup(env,tg.name,line);
+    if(v.konst)throw new AlgoError(line,`« ${tg.name} » est une constante : on ne peut pas la modifier.`);
+    if(tg.idx){if(!v.arr)throw new AlgoError(line,`« ${tg.name} » n'est pas un tableau.`);const i=tg.idx(env);
+      if(!Number.isInteger(i)||i<v.lo||i>v.hi)throw new AlgoError(line,`Indice ${i} hors du tableau ${tg.name}[${v.lo}..${v.hi}].`);
+      check(v.type,val,`${tg.name}[${i}]`,line);v.arr[i-v.lo]=val}
+    else{if(v.arr)throw new AlgoError(line,`« ${tg.name} » est un tableau : utilise ${tg.name}[indice].`);check(v.type,val,tg.name,line);v.val=val}}
+  const show=v=>typeof v==='boolean'?(v?'vrai':'faux'):(typeof v==='number'?String(Math.round(v*1e10)/1e10).replace('.',','):String(v));
+  async function run(list){
+    for(const s of list){
+      await tick();
+      switch(s.k){
+        case 'aff':io.out(s.a.map(f=>show(f(env))).join(''));break;
+        case 'set':assign(s.t,s.e(env),s.n);break;
+        case 'lire':for(const tg of s.t){const v=lookup(env,tg.name,s.n);
+          let ty=v.type;let val;
+          for(;;){const r=await io.read(tg.name+(tg.idx?'['+tg.idx(env)+']':''));if(io.stopped())throw new AlgoError(0,'Exécution arrêtée.');
+            const x=String(r).trim();
+            if(ty==='entier'){if(/^-?\d+$/.test(x)){val=parseInt(x,10);break}}
+            else if(ty==='reel'){const y=x.replace(',','.');if(/^-?\d+(\.\d+)?$/.test(y)){val=parseFloat(y);break}}
+            else if(ty==='bool'){const w=norm(x);if(w==='vrai'||w==='true'){val=true;break}if(w==='faux'||w==='false'){val=false;break}}
+            else if(ty==='car'){if(x.length===1||String(r).length===1){val=String(r);break}}
+            else{val=String(r);break}
+            io.warn(`Valeur invalide pour « ${tg.name} » (type ${TN[ty]}). Réessaie.`)}
+          assign(tg,val,s.n)}break;
+        case 'si':{let done=false;for(const b of s.br){if(b.c(env)){await run(b.b);done=true;break}}if(!done&&s.els)await run(s.els);break}
+        case 'selon':{const v=s.e(env);let hit=false;for(const c of s.cases){if(c.cond?c.v.some(f=>f(env)===true):c.v.some(f=>f(env)===v)){await run(c.b);hit=true;break}}if(!hit&&s.def)await run(s.def);break}
+        case 'tq':while(s.c(env)){await run(s.b);await tick()}break;
+        case 'rep':do{await run(s.b);await tick()}while(!s.c(env));break;
+        case 'pour':{const v=lookup(env,s.v,s.n);if(v.arr)throw new AlgoError(s.n,`« ${s.v} » est un tableau.`);
+          const a=s.a(env),z=s.z(env),st=s.s?s.s(env):1;
+          if(st===0)throw new AlgoError(s.n,'Le pas ne peut pas être 0.');
+          for(let i=a;st>0?i<=z:i>=z;i+=st){assign({name:s.v,idx:null},i,s.n);await run(s.b);await tick()}break}
+      }
+    }
+  }
+  await run(prog);
+}
+
+/* ================= Interface ================= */
+let running=false,stopFlag=false,pending=null;
+function line(html,cls){const d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=html;$('out').appendChild(d);$('out').scrollTop=$('out').scrollHeight;return d}
+const io={
+  out:t=>line(esc(t)||'&nbsp;'),
+  warn:t=>line('⚠️ '+esc(t),'err'),
+  stopped:()=>stopFlag,
+  read:name=>new Promise(res=>{
+    const d=line(`<span class="ok">${esc(name)} ?</span> <span class="ask"></span>`);
+    const wrap=d.querySelector('.ask');wrap.style.display='inline-flex';
+    const inp=document.createElement('input');inp.type='text';inp.setAttribute('aria-label','Valeur de '+name);wrap.appendChild(inp);inp.focus();
+    const done=()=>{const v=inp.value;wrap.replaceWith(Object.assign(document.createElement('b'),{textContent:v}));pending=null;res(v)};
+    pending=()=>{inp.value='';done()};
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter')done()});
+  })};
+async function go(){
+  if(running)return;
+  running=true;stopFlag=false;$('run').hidden=true;$('stop').hidden=false;$('out').innerHTML='';
+  try{await execute($('src').value,io);if(!stopFlag)line('✔ Algorithme terminé.','ok')}
+  catch(e){if(e instanceof AlgoError){line(e.line?`❌ Ligne ${e.line} : ${esc(e.message)}`:`⛔ ${esc(e.message)}`,'err')}else{line('❌ Erreur inattendue : '+esc(e.message),'err');console.error(e)}}
+  running=false;$('run').hidden=false;$('stop').hidden=true;
+}
+$('run').addEventListener('click',go);
+$('stop').addEventListener('click',()=>{stopFlag=true;if(pending)pending()});
+$('ex').addEventListener('change',()=>{const k=$('ex').value;if(!k)return;$('src').value=EXEMPLES[k];$('src').dispatchEvent(new Event('input'));$('ex').value='';$('out').innerHTML=''});
+$('new').addEventListener('click',()=>{$('src').value='ALGORITHME MonAlgo\nVARIABLES\n    \nDEBUT\n    \nFIN';$('src').dispatchEvent(new Event('input'));$('out').innerHTML=''});
+$('save').addEventListener('click',()=>{const b=new Blob([$('src').value],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');
+  const m=$('src').value.match(/^\s*algorithme\s+([\p{L}\d_]+)/imu);a.href=URL.createObjectURL(b);a.download=(m?m[1]:'algorithme')+'.algo';document.body.appendChild(a);a.click();a.remove()});
+$('open').addEventListener('change',async()=>{const f=$('open').files[0];if(!f)return;$('src').value=await f.text();$('src').dispatchEvent(new Event('input'));$('open').value=''});
+let first='';try{first=localStorage.getItem('algo.src')||''}catch(e){}
+$('src').value=first||EXEMPLES['Bienvenue (nom et âge)'];refresh();
+</script></body></html>
